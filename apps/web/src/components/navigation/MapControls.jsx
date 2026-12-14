@@ -37,7 +37,7 @@ export function MapControls({
     >
       <GlassSurface
         radius="pill"
-        className="p-1.5 flex flex-col items-center gap-1.5 shadow-2xl border-white/20"
+        className="p-1.5 flex flex-col items-center gap-1.5 shadow-2xl"
       >
         {/* Zoom In */}
         <button
@@ -45,7 +45,7 @@ export function MapControls({
           onClick={onZoomIn}
           title="Zoom In"
           aria-label="Zoom In"
-          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer active:scale-95"
+          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] transition-all cursor-pointer active:scale-95"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 6v12m6-6H6" />
@@ -58,7 +58,7 @@ export function MapControls({
           onClick={onZoomOut}
           title="Zoom Out"
           aria-label="Zoom Out"
-          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer active:scale-95"
+          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] transition-all cursor-pointer active:scale-95"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M18 12H6" />
@@ -66,7 +66,7 @@ export function MapControls({
         </button>
 
         {/* Divider */}
-        <div className="w-6 h-[1px] bg-white/15 my-0.5" />
+        <div className="w-6 h-[1px] bg-[var(--glass-divider)] my-0.5" />
 
         {/* Compass / Reset North */}
         <button
@@ -74,7 +74,7 @@ export function MapControls({
           onClick={onResetNorth}
           title="Reset Bearing to True North"
           aria-label="Reset North"
-          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer active:scale-95 relative"
+          className="w-11 h-11 rounded-full glass-child flex items-center justify-center text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] transition-all cursor-pointer active:scale-95 relative"
         >
           <div
             className="w-5 h-5 transition-transform duration-300 flex items-center justify-center"
@@ -93,12 +93,14 @@ export function MapControls({
           onClick={onLocateMe}
           title={isGpsActive ? 'Recenter GPS' : 'Locate Position'}
           aria-label="Locate Position"
-          className={`w-11 h-11 rounded-full glass-child flex items-center justify-center transition-all cursor-pointer active:scale-95 ${
-            isGpsActive ? 'text-blue-400 border-blue-400/50' : 'text-white/80 hover:text-white'
+          className={`w-11 h-11 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-95 border ${
+            isGpsActive
+              ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-500/25'
+              : 'glass-child text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)]'
           }`}
         >
           {isGpsLoading ? (
-            <svg className="w-5 h-5 animate-spin text-blue-400" fill="none" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path
                 className="opacity-75"

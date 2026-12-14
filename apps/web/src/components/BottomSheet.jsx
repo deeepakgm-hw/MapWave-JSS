@@ -232,15 +232,15 @@ export function BottomSheet({
           onClick={() => {
             if (snap === 'peek') setSnap('half');
           }}
-          className="px-4 pt-2 pb-2.5 flex flex-col items-center gap-1.5 shrink-0 cursor-pointer border-b border-white/10"
+          className="px-4 pt-2 pb-2.5 flex flex-col items-center gap-1.5 shrink-0 cursor-pointer border-b border-[var(--glass-divider)]"
         >
           {/* Centered Drag Handle (36x4) */}
-          <div className="w-9 h-1 rounded-full bg-white/40 hover:bg-white/70 transition-colors" />
+          <div className="w-9 h-1 rounded-full bg-slate-400/50 hover:bg-slate-500/70 transition-colors" />
 
           {/* Persistent Search Bar Input */}
           <div className="w-full flex items-center gap-2 mt-0.5">
-            <div className="flex-1 h-[44px] px-3.5 rounded-[14px] bg-white/10 border border-white/15 flex items-center gap-2.5 text-white/70 focus-within:border-blue-400 focus-within:bg-white/15 transition-all">
-              <svg className="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="flex-1 h-[44px] px-3.5 rounded-[14px] glass-child flex items-center gap-2.5 text-[var(--glass-text-secondary)] focus-within:border-blue-500 transition-all">
+              <svg className="w-4 h-4 text-[var(--glass-text-muted)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <input
@@ -254,7 +254,7 @@ export function BottomSheet({
                   if (snap === 'peek') setSnap('half');
                 }}
                 placeholder="Search buildings, rooms, labs..."
-                className="w-full bg-transparent text-white placeholder-white/45 text-base outline-none font-sans"
+                className="w-full bg-transparent text-[var(--glass-text)] placeholder-[var(--glass-text-muted)] text-base outline-none font-sans"
                 style={{ fontSize: '16px' }}
                 aria-label="Search campus directory"
               />
@@ -265,7 +265,7 @@ export function BottomSheet({
                     e.stopPropagation();
                     onSearchChange?.('');
                   }}
-                  className="w-6 h-6 rounded-full bg-white/15 text-white/80 hover:text-white flex items-center justify-center text-xs cursor-pointer"
+                  className="w-6 h-6 rounded-full glass-child text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] flex items-center justify-center text-xs cursor-pointer"
                 >
                   ✕
                 </button>
@@ -282,7 +282,7 @@ export function BottomSheet({
                 else setSnap('peek');
               }}
               aria-label={`Current state: ${snap}. Click to toggle.`}
-              className="w-11 h-11 rounded-[14px] bg-white/10 hover:bg-white/15 text-white/80 flex items-center justify-center shrink-0 border border-white/15 cursor-pointer tap-feedback"
+              className="w-11 h-11 rounded-[14px] glass-child text-[var(--glass-text-secondary)] flex items-center justify-center shrink-0 cursor-pointer tap-feedback"
             >
               <svg
                 className={`w-4 h-4 transition-transform duration-240 ${
@@ -379,26 +379,26 @@ export function BottomSheet({
               {/* Header Title & Close Button */}
               <div className="flex items-start justify-between gap-2">
                 <div className="flex flex-col min-w-0">
-                  <h3 className="text-sm font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-sm font-bold text-[var(--glass-text)] tracking-tight leading-snug">
                     {selectedBuilding.shortName || selectedBuilding.name.split('(')[0]}
                   </h3>
-                  <span className="text-xs text-white/60 capitalize mt-0.5">
+                  <span className="text-xs text-[var(--glass-text-muted)] capitalize mt-0.5">
                     {selectedBuilding.category || 'Academic Complex'} • Floor {activeLevel}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={onResetToCampus}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer tap-feedback"
+                  className="w-8 h-8 rounded-full glass-child text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] flex items-center justify-center text-xs transition-colors cursor-pointer tap-feedback"
                 >
                   ✕
                 </button>
               </div>
 
               {/* 3D WebGL Building Model Container */}
-              <div className="w-full h-36 rounded-[14px] overflow-hidden border border-white/10 bg-black/40 relative">
+              <div className="w-full h-36 rounded-[14px] overflow-hidden border border-[var(--glass-child-border)] bg-slate-950 relative">
                 <Building3DPreview building={selectedBuilding} />
-                <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-[6px] text-xs font-mono bg-black/60 text-white/80 backdrop-blur-sm border border-white/10">
+                <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-[6px] text-xs font-mono bg-black/60 text-white/85 backdrop-blur-sm border border-white/10">
                   3D View
                 </span>
               </div>
@@ -406,10 +406,10 @@ export function BottomSheet({
               {/* Level Tabs (F1, F2, F3) */}
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-white/50 uppercase tracking-wider font-bold">
+                  <span className="text-xs font-mono text-[var(--glass-text-muted)] uppercase tracking-wider font-bold">
                     SELECT FLOOR
                   </span>
-                  <span className="text-xs text-blue-400 font-semibold">
+                  <span className="text-xs text-blue-600 font-semibold">
                     Floor {activeLevel} Active
                   </span>
                 </div>
@@ -424,12 +424,12 @@ export function BottomSheet({
                         onClick={() => onSelectFloor?.(floor)}
                         className={`h-11 rounded-[12px] flex flex-col items-center justify-center border transition-all cursor-pointer tap-feedback ${
                           isSelected
-                            ? 'bg-blue-600 text-white border-blue-400 shadow-md'
-                            : 'bg-white/10 text-white/80 hover:text-white border-white/10'
+                            ? 'bg-blue-600 text-white border-blue-500 shadow-md'
+                            : 'glass-child text-[var(--glass-text)]'
                         }`}
                       >
                         <span className="text-xs font-bold leading-none">F{floor.level_number}</span>
-                        <span className="text-[10px] opacity-75 font-medium leading-none mt-0.5">
+                        <span className={`text-[10px] font-medium leading-none mt-0.5 ${isSelected ? 'text-white/80' : 'text-[var(--glass-text-muted)]'}`}>
                           {isAvail ? 'Mapped' : 'Reserved'}
                         </span>
                       </button>
@@ -442,7 +442,7 @@ export function BottomSheet({
               {isMapped && rooms.length > 0 && (
                 <div className="flex flex-col gap-2 pt-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-white/50 uppercase tracking-wider font-bold">
+                    <span className="text-xs font-mono text-[var(--glass-text-muted)] uppercase tracking-wider font-bold">
                       Directory ({filteredRooms.length})
                     </span>
                     <div className="flex items-center gap-1">
@@ -454,7 +454,7 @@ export function BottomSheet({
                           className={`px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer tap-feedback ${
                             roomFilter === filterKey
                               ? 'bg-blue-600 text-white'
-                              : 'bg-white/10 text-white/70 hover:text-white'
+                              : 'glass-child text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)]'
                           }`}
                         >
                           {filterKey}
@@ -473,8 +473,8 @@ export function BottomSheet({
                           onClick={() => onSelectRoom?.(room)}
                           className={`p-3 rounded-[12px] min-h-[48px] flex items-center justify-between gap-2 border transition-all cursor-pointer tap-feedback ${
                             isSelected
-                              ? 'bg-amber-500/20 border-amber-400/50 text-white'
-                              : 'bg-white/10 border-white/10 text-white/90'
+                              ? 'bg-amber-500/15 border-amber-500/50 text-[var(--glass-text)]'
+                              : 'glass-child text-[var(--glass-text)]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -489,7 +489,7 @@ export function BottomSheet({
                               <span className="text-xs font-semibold truncate leading-tight">
                                 {room.name}
                               </span>
-                              <span className="text-xs text-white/50 truncate capitalize">
+                              <span className="text-xs text-[var(--glass-text-muted)] truncate capitalize">
                                 {room.room_type || 'Room'} • Floor {activeLevel}
                               </span>
                             </div>
@@ -501,7 +501,7 @@ export function BottomSheet({
                               e.stopPropagation();
                               onNavigateToRoom?.(room);
                             }}
-                            className="min-h-[44px] px-3 py-2 rounded-[10px] bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold tracking-wide shrink-0 transition-colors cursor-pointer tap-feedback flex items-center justify-center"
+                            className="min-h-[44px] px-3 py-2 rounded-[10px] bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold tracking-wide shrink-0 transition-colors cursor-pointer tap-feedback flex items-center justify-center"
                           >
                             Route
                           </button>
@@ -518,10 +518,10 @@ export function BottomSheet({
           {!selectedBuilding && !destination && currentMode !== 'EXPLORE_MODE' && (
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-white/50 uppercase tracking-wider font-bold">
+                <span className="text-xs font-mono text-[var(--glass-text-muted)] uppercase tracking-wider font-bold">
                   Pilot 3D Buildings
                 </span>
-                <span className="text-xs text-emerald-400 font-mono font-semibold">
+                <span className="text-xs text-emerald-600 font-mono font-semibold">
                   {pilotBuildings.length} Available
                 </span>
               </div>
@@ -533,22 +533,22 @@ export function BottomSheet({
                     key={building.id}
                     type="button"
                     onClick={() => onSelectBuilding?.(building)}
-                    className="p-3 rounded-[14px] min-h-[52px] bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-between gap-3 text-left transition-all cursor-pointer tap-feedback"
+                    className="p-3 rounded-[14px] min-h-[52px] glass-child flex items-center justify-between gap-3 text-left transition-all cursor-pointer tap-feedback"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-[10px] bg-blue-600/30 text-blue-400 border border-blue-400/30 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-[10px] bg-blue-600/15 text-blue-600 border border-blue-500/25 flex items-center justify-center shrink-0">
                         🏛️
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-bold text-white truncate">
+                        <span className="text-xs font-bold text-[var(--glass-text)] truncate">
                           {building.name}
                         </span>
-                        <span className="text-xs text-white/50 truncate">
+                        <span className="text-xs text-[var(--glass-text-muted)] truncate">
                           3D Footprint & Indoor Corridors
                         </span>
                       </div>
                     </div>
-                    <svg className="w-4 h-4 text-white/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-[var(--glass-text-muted)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
@@ -566,7 +566,7 @@ export function BottomSheet({
                       setSnap('full');
                     }
                   }}
-                  className="flex-1 min-h-[48px] py-2.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-[14px] text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer tap-feedback"
+                  className="flex-1 min-h-[48px] py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-[14px] text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer tap-feedback"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -581,8 +581,8 @@ export function BottomSheet({
                   onClick={onToggleAccessible}
                   className={`min-h-[48px] px-3.5 rounded-[14px] text-xs font-semibold border flex items-center gap-1.5 transition-all cursor-pointer tap-feedback ${
                     isAccessibleMode
-                      ? 'bg-blue-600 text-white border-blue-400'
-                      : 'bg-white/10 text-white/80 border-white/10'
+                      ? 'bg-blue-600 text-white border-blue-500'
+                      : 'glass-child text-[var(--glass-text)]'
                   }`}
                 >
                   <span>♿</span>
@@ -592,8 +592,8 @@ export function BottomSheet({
 
               {/* Other Facilities Section */}
               {otherFacilities.length > 0 && (
-                <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
-                  <span className="text-xs font-mono text-white/50 uppercase tracking-wider font-bold">
+                <div className="flex flex-col gap-2 pt-2 border-t border-[var(--glass-divider)]">
+                  <span className="text-xs font-mono text-[var(--glass-text-muted)] uppercase tracking-wider font-bold">
                     Campus Facilities & Hostels
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -602,7 +602,7 @@ export function BottomSheet({
                         key={facility.id}
                         type="button"
                         onClick={() => onSelectBuilding?.(facility)}
-                        className="p-2.5 min-h-[44px] rounded-[10px] bg-white/10 hover:bg-white/15 border border-white/10 text-left text-xs text-white/90 truncate cursor-pointer tap-feedback"
+                        className="p-2.5 min-h-[44px] rounded-[10px] glass-child text-left text-xs text-[var(--glass-text)] truncate cursor-pointer tap-feedback"
                       >
                         {facility.name}
                       </button>
@@ -618,7 +618,10 @@ export function BottomSheet({
             3. STICKY BOTTOM ACTION BAR (52px Full-width Primary CTA)
             ============================================================ */}
         {snap !== 'peek' && (
-          <div className="p-3 pt-2 border-t border-white/10 flex flex-col gap-2 shrink-0 bg-black/30">
+          <div
+            className="p-3 pt-2 border-t border-[var(--glass-divider)] flex flex-col gap-2 shrink-0"
+            style={{ backgroundColor: 'var(--glass-footer-bg)' }}
+          >
             <button
               type="button"
               onClick={
@@ -630,7 +633,7 @@ export function BottomSheet({
                     }
                   : () => setSnap('full')
               }
-              className="w-full h-[52px] rounded-[16px] bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-wider uppercase shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer tap-feedback"
+              className="w-full h-[52px] rounded-[16px] bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs tracking-wider uppercase shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer tap-feedback"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -641,7 +644,7 @@ export function BottomSheet({
             <button
               type="button"
               onClick={onResetToCampus}
-              className="w-full h-[40px] rounded-[12px] text-white/70 hover:text-white bg-white/5 border border-white/10 text-xs font-medium transition-colors cursor-pointer tap-feedback"
+              className="w-full h-[40px] rounded-[12px] text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)] glass-child text-xs font-medium transition-colors cursor-pointer tap-feedback"
             >
               Dismiss & Campus Overview
             </button>

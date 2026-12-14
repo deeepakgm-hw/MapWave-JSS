@@ -37,13 +37,13 @@ export function RouteCard({
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)] shrink-0" />
-            <h4 className="text-sm font-bold text-white tracking-tight truncate">
+            <span className="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)] shrink-0" />
+            <h4 className="text-sm font-bold text-[var(--glass-text)] tracking-tight truncate">
               {destinationName}
             </h4>
           </div>
-          <p className="text-[11px] text-white/60 truncate mt-0.5">
-            From: <span className="text-white/80 font-medium">{origin}</span>
+          <p className="text-[11px] text-[var(--glass-text-muted)] truncate mt-0.5">
+            From: <span className="text-[var(--glass-text-secondary)] font-medium">{origin}</span>
           </p>
         </div>
 
@@ -53,10 +53,10 @@ export function RouteCard({
           aria-label="Toggle Step-free Accessible Route"
           onClick={onToggleAccessible}
           title={isAccessible ? 'Accessible Route Active (Elevators & Ramps)' : 'Toggle Step-free Accessible Route'}
-          className={`h-7 px-2.5 rounded-full text-[10px] font-semibold tracking-wide flex items-center gap-1.5 transition-all cursor-pointer glass-child ${
+          className={`h-7 px-2.5 rounded-full text-[10px] font-semibold tracking-wide flex items-center gap-1.5 transition-all cursor-pointer border ${
             isAccessible
-              ? 'bg-blue-600/30 text-blue-300 border-blue-400/40'
-              : 'text-white/60 hover:text-white'
+              ? 'bg-blue-600 text-white border-blue-500 shadow-sm'
+              : 'glass-child text-[var(--glass-text-secondary)] hover:text-[var(--glass-text)]'
           }`}
         >
           <span>♿</span>
@@ -65,28 +65,28 @@ export function RouteCard({
       </div>
 
       {/* 3-Column Telemetry Stat Row */}
-      <div className="grid grid-cols-3 gap-2 p-2.5 rounded-[12px] bg-black/25 border border-white/10 text-center">
+      <div className="grid grid-cols-3 gap-2 p-2.5 rounded-[12px] glass-child text-center">
         <div className="flex flex-col">
-          <span className="text-[10px] text-white/50 uppercase tracking-wider font-mono">
+          <span className="text-[10px] text-[var(--glass-text-muted)] uppercase tracking-wider font-mono">
             Est. Time
           </span>
-          <span className="text-sm font-bold text-white tracking-tight mt-0.5">
-            {etaMinutes} <span className="text-[10px] font-normal text-white/60">min</span>
+          <span className="text-sm font-bold text-[var(--glass-text)] tracking-tight mt-0.5">
+            {etaMinutes} <span className="text-[10px] font-normal text-[var(--glass-text-muted)]">min</span>
           </span>
         </div>
-        <div className="flex flex-col border-x border-white/10 px-1">
-          <span className="text-[10px] text-white/50 uppercase tracking-wider font-mono">
+        <div className="flex flex-col border-x border-[var(--glass-divider)] px-1">
+          <span className="text-[10px] text-[var(--glass-text-muted)] uppercase tracking-wider font-mono">
             Distance
           </span>
           <span
-            className="text-sm font-bold text-amber-400 tracking-tight mt-0.5"
+            className="text-sm font-bold text-amber-500 tracking-tight mt-0.5"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            {distanceMeters} <span className="text-[10px] font-normal text-white/60">m</span>
+            {distanceMeters} <span className="text-[10px] font-normal text-[var(--glass-text-muted)]">m</span>
           </span>
         </div>
         <div className="flex flex-col">
-          <span className="text-[10px] text-white/50 uppercase tracking-wider font-mono">
+          <span className="text-[10px] text-[var(--glass-text-muted)] uppercase tracking-wider font-mono">
             Walk Pace
           </span>
           <span className="text-sm font-bold text-white tracking-tight mt-0.5">

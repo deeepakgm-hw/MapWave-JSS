@@ -288,7 +288,6 @@ export default function MapOutdoor({
       el.setAttribute('data-testid', `map-pin-${bldg.code.toLowerCase()}`);
       el.setAttribute('role', 'button');
       el.setAttribute('aria-label', `${bldg.name} Map Pin`);
-      el.title = `${bldg.name} — Click to inspect block details`;
 
       el.innerHTML = `
         <div class="pin-ground-ripple"></div>
@@ -1282,37 +1281,6 @@ export default function MapOutdoor({
         </div>
       )}
 
-      {/* GPS On-Campus Locator HUD (if user is physically inside/near campus boundary) */}
-      {!geoDenied && userLocation && distanceToCampus <= 0.6 && (
-        <div className="absolute top-20 left-4 z-10 px-3.5 py-2 rounded-2xl bg-black/80 text-white backdrop-blur-md border border-emerald-500/40 shadow-2xl flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-          <div className="text-xs">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <span>Live Campus GPS</span>
-              <span className="text-[10px] font-mono text-emerald-400">±{Math.round(userLocation.accuracy || 5)}m</span>
-            </div>
-            {nearestInfo ? (
-              <div className="text-[11px] text-white/80">
-                {nearestInfo.confidence === 'inside' ? 'Inside' : 'Near'} <strong className="font-semibold text-white">{nearestInfo.building_name}</strong>
-              </div>
-            ) : (
-              <div className="text-[10px] text-white/50">Tracking campus movement...</div>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={handleCenterOnUser}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer ml-1"
-            title="Recenter camera on my position"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3" strokeWidth={2} />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2v3m0 14v3m10-10h-3M5 12H2" />
-            </svg>
-          </button>
-        </div>
-      )}
-
       {/* Legacy Fallback Nearest Location Pill (for unit tests / mock positions) */}
       {!geoDenied && !userLocation && nearestInfo && (
         <div className="absolute top-20 left-4 z-10 px-3.5 py-1.5 rounded-xl bg-black/60 text-white/90 backdrop-blur-md border border-white/15 text-xs font-medium flex items-center gap-2">
@@ -1322,143 +1290,6 @@ export default function MapOutdoor({
           </span>
         </div>
       )}
-
-      {/* Interactive Animated Building Detail HUD Card (Picture 1 style) */}
-      {(activeCardBuilding || selectedBuilding || hoveredBuilding) && (
-        <div
-          className="fixed pointer-events-auto z-40 transition-all duration-200 select-none animate-in fade-in slide-in-from-top-2"
-          style={{
-            top: '76px',
-            right: '16px',
-            maxWidth: '380px',
-            width: 'calc(100vw - 32px)',
-          }}
-          data-testid="building-hud-card"
-        >
-          {(() => {
-            const cardBuilding = activeCardBuilding || selectedBuilding || hoveredBuilding;
-            const meta = buildingMetadata[cardBuilding.id] || buildingMetadata[cardBuilding.code] || {};
-            const height = cardBuilding.height_m || meta.height_m || 22.0;
-            const floors = cardBuilding.floor_count || meta.floor_count || 3;
-            const isBlockA = cardBuilding.code === 'BLOCK_A' || cardBuilding.name?.includes('Block A');
-            const hasIndoor = isBlockA || cardBuilding.indoor_mapping_status === 'available' || meta.indoor_mapping_status === 'available';
-
-            return (
-              <div className="p-4 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 text-white shadow-[0_16px_50px_rgba(0,0,0,0.85)] flex flex-col gap-2.5">
-                {/* Header: Title + Category + Close Button */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider bg-blue-500/25 text-blue-300 border border-blue-400/35">
-                        {cardBuilding.code || 'CAMPUS'}
-                      </span>
-                      <span className="text-[10px] text-white/60 font-mono">
-                        {cardBuilding.category || meta.category || 'Academic Complex'}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-white tracking-tight leading-snug drop-shadow-sm truncate">
-                      {cardBuilding.name || meta.name}
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveCardBuilding(null);
-                      setHoveredBuilding(null);
-                      onSelectBuildingRef.current?.(null);
-                    }}
-                    title="Close building card"
-                    className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white/80 hover:text-white flex items-center justify-center shrink-0 transition-all cursor-pointer border border-white/15"
-                  >
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Description */}
-                {(cardBuilding.description || meta.description) && (
-                  <p className="text-[11px] text-white/75 leading-relaxed line-clamp-2">
-                    {cardBuilding.description || meta.description}
-                  </p>
-                )}
-
-                {/* Departments Chips */}
-                {(meta.departments || cardBuilding.departments)?.length > 0 && (
-                  <div className="flex flex-col gap-1 pt-0.5">
-                    <span className="text-[9px] font-mono tracking-widest uppercase text-sky-300 font-bold">
-                      Housed Departments & Faculties
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(meta.departments || cardBuilding.departments).slice(0, 4).map((dept, i) => (
-                        <span
-                          key={i}
-                          className="px-2.5 py-1 rounded-lg bg-sky-950/70 text-sky-200 border border-sky-500/30 text-[11px] font-semibold shadow-sm"
-                        >
-                          {dept}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Metrics Row: Height, Floors, Indoor Status (Picture 1 style) */}
-                <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-white/70 font-mono">
-                  <div className="flex items-center gap-2">
-                    <span>{height}m Height</span>
-                    <span>•</span>
-                    <span>{floors} Floors</span>
-                  </div>
-                  <span className={`font-semibold flex items-center gap-1 ${hasIndoor ? 'text-emerald-400' : 'text-amber-400'}`}>
-                    {hasIndoor ? (
-                      <>
-                        <span className="text-emerald-400 font-bold">✓</span>
-                        <span>Indoor Maps Ready</span>
-                      </>
-                    ) : (
-                      <span>Planned Q4</span>
-                    )}
-                  </span>
-                </div>
-
-                {/* Primary CTA: Explore Floorplans & Classrooms */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBuildingRef.current?.(cardBuilding);
-                    if (isBlockA) {
-                      mapRef.current?.flyTo({
-                        center: [77.50458, 12.90280],
-                        zoom: 19.5,
-                        pitch: 35,
-                        bearing: -20,
-                        speed: 1.2,
-                      });
-                    }
-                  }}
-                  className="mt-1 w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-lg shadow-blue-900/40 border border-blue-400/30"
-                >
-                  <span>Explore Floorplans & Classrooms</span>
-                  <span>→</span>
-                </button>
-              </div>
-            );
-          })()}
-        </div>
-      )}
-
-      {/* Minimal Map Attribution & Coordinates */}
-      <div className="absolute bottom-2 left-4 z-10 text-[9px] font-mono text-white/40 tracking-wider pointer-events-none">
-        {currentProvider === MAP_PROVIDERS.GOOGLE
-          ? 'GOOGLE ULTRA-HD SATELLITE'
-          : currentProvider === MAP_PROVIDERS.ESRI
-          ? 'ESRI WORLD IMAGERY HD'
-          : currentProvider === MAP_PROVIDERS.MAPLIBRE
-          ? 'MAPLIBRE OPENSTREETMAP'
-          : 'MAPTILER SATELLITE'}{' '}
-        • 12.9015° N, 77.5057° E • JSSATE BENGALURU
-      </div>
     </div>
   );
 }

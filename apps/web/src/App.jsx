@@ -126,14 +126,11 @@ export default function App({ initialAuthStep = null }) {
   const topo3DRef = useRef(null);
 
   const [theme, setTheme] = useState(() => {
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-color-scheme: light)').matches
-    ) {
-      return 'light';
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage?.getItem('mapwave_theme');
+      if (saved === 'light' || saved === 'dark') return saved;
     }
-    return 'dark';
+    return 'light';
   });
   const [isPanelOpen, setIsPanelOpen] = useState(true);
   const [isGridAudit, setIsGridAudit] = useState(false);
@@ -152,6 +149,9 @@ export default function App({ initialAuthStep = null }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem('mapwave_theme', theme);
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -251,9 +251,10 @@ export default function App({ initialAuthStep = null }) {
       facilities: building.facilities || meta.facilities || [],
       verification: building.verification || meta.verification || 'verified',
       indoor_mapping_status: building.indoor_mapping_status || meta.indoor_mapping_status || 'available',
-      center: isBlockA ? [77.50456, 12.90282] : (building.center || meta.center),
+      center: isBlockA ? [77.50458, 12.90280] : (building.center || meta.center),
     };
     dispatch({ type: 'SELECT_BUILDING', payload: enriched });
+    setIsPanelOpen(true);
   };
 
   const handleSelectFloor = (floor) => {
@@ -633,6 +634,8 @@ export default function App({ initialAuthStep = null }) {
               onResetToCampus={() => dispatch({ type: 'BACK', payload: 'OVERVIEW' })}
               onOpenSearch={() => setIsSearchOpen(true)}
               onLocateMe={handleLocateMe}
+              currentUser={currentUser}
+              onOpenProfile={() => setIsProfileOpen(true)}
               pilotBuildings={PILOT_BUILDINGS}
               otherFacilities={OTHER_CAMPUS_FACILITIES}
             />
@@ -701,6 +704,8 @@ export default function App({ initialAuthStep = null }) {
               onToggleAccessible={() => dispatch({ type: 'TOGGLE_ACCESSIBLE' })}
               onResetToCampus={() => dispatch({ type: 'BACK', payload: 'OVERVIEW' })}
               onLocateMe={handleLocateMe}
+              currentUser={currentUser}
+              onOpenProfile={() => setIsProfileOpen(true)}
               pilotBuildings={PILOT_BUILDINGS}
               otherFacilities={OTHER_CAMPUS_FACILITIES}
               onHeightChange={(h) => setSheetHeight(h)}
